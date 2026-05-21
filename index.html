@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML &amp; CSS Test — Legacy Computer Institute</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <p class="brand">Legacy Computer Institute</p>
+      <h1>HTML &amp; CSS Test</h1>
+      <p class="tagline">Beginner Web Development Assessment</p>
+    </header>
+
+    <main class="container">
+      <!-- ============ START SCREEN ============ -->
+      <section id="start-screen" class="card screen active">
+        <h2>Welcome 👋</h2>
+        <p class="muted">
+          This test pulls <strong id="quiz-count">40</strong> random questions
+          from a bank of <strong>200+</strong>. You have
+          <strong>45 seconds per question</strong> — the total time is shown
+          when you start.
+        </p>
+
+        <form id="start-form" class="start-form" autocomplete="off">
+          <label for="student-name">Your full name</label>
+          <input
+            type="text"
+            id="student-name"
+            name="student-name"
+            placeholder="e.g. Jane Doe"
+            required
+            minlength="2"
+          />
+
+          <label for="num-questions">Number of questions</label>
+          <select id="num-questions" name="num-questions">
+            <option value="10">10 questions (7.5 min)</option>
+            <option value="20">20 questions (15 min)</option>
+            <option value="40" selected>40 questions (30 min)</option>
+            <option value="60">60 questions (45 min)</option>
+            <option value="100">100 questions (75 min)</option>
+            <option value="212">All questions (159 min)</option>
+          </select>
+
+          <button type="submit" class="btn btn-primary">Start Test</button>
+        </form>
+      </section>
+
+      <!-- ============ QUIZ SCREEN ============ -->
+      <section id="quiz-screen" class="card screen">
+        <div class="quiz-top">
+          <span class="badge" id="progress-badge">Question 1 of 40</span>
+          <span class="badge timer" id="timer">45:00</span>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <p class="topic-tag" id="topic-tag">HTML</p>
+        <h2 id="question-text" class="question-text">Question goes here</h2>
+
+        <ul class="options" id="options-list"></ul>
+
+        <div class="quiz-nav">
+          <button id="back-btn" class="btn btn-ghost" disabled>← Back</button>
+          <span class="answered-count" id="answered-count">0 answered</span>
+          <button id="next-btn" class="btn btn-primary">Next →</button>
+        </div>
+
+        <button id="submit-btn" class="btn btn-success hidden">Submit Test</button>
+      </section>
+
+      <!-- ============ RESULT SCREEN ============ -->
+      <section id="result-screen" class="card screen">
+        <h2>Test Complete 🎉</h2>
+        <div class="result-summary">
+          <div class="score-circle" id="score-circle">
+            <span id="score-percent">0%</span>
+          </div>
+          <ul class="result-stats">
+            <li><span>Student</span><strong id="result-name">—</strong></li>
+            <li><span>Score</span><strong id="result-score">0 / 0</strong></li>
+            <li><span>Correct</span><strong id="result-correct">0</strong></li>
+            <li><span>Wrong</span><strong id="result-wrong">0</strong></li>
+            <li><span>Unanswered</span><strong id="result-unanswered">0</strong></li>
+            <li><span>Time used</span><strong id="result-time">0:00</strong></li>
+            <li><span>Grade</span><strong id="result-grade">—</strong></li>
+          </ul>
+        </div>
+
+        <h3>Review answers</h3>
+        <ol class="review-list" id="review-list"></ol>
+
+        <div class="quiz-nav">
+          <button id="download-btn" class="btn btn-ghost">Download result (JSON)</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Legacy Computer Institute • HTML, CSS &amp; JavaScript • Results saved locally in your browser</p>
+    </footer>
+
+    <script src="js/questions.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

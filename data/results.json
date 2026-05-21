@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Sample Student",
+    "score": 34,
+    "total": 40,
+    "correct": 34,
+    "wrong": 4,
+    "unanswered": 2,
+    "percentage": 85,
+    "grade": "B",
+    "timeUsedSeconds": 1120,
+    "timedOut": false,
+    "date": "2026-05-21T09:30:00.000Z",
+    "answers": [
+      {
+        "question": "What does HTML stand for?",
+        "topic": "HTML Structure",
+        "yourAnswer": "HyperText Markup Language",
+        "correctAnswer": "HyperText Markup Language",
+        "status": "correct"
+      },
+      {
+        "question": "Which property turns an element into a flex container?",
+        "topic": "CSS Flexbox",
+        "yourAnswer": "display: flexbox;",
+        "correctAnswer": "display: flex;",
+        "status": "wrong"
+      }
+    ]
+  }
+]

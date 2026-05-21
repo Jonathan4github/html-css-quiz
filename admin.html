@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — Legacy Computer Institute</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <p class="brand">Legacy Computer Institute</p>
+      <h1>Admin Dashboard 🔐</h1>
+      <p class="tagline">All student results</p>
+    </header>
+
+    <main class="container admin-container">
+      <!-- ====== LOGIN GATE ====== -->
+      <section id="login-screen" class="card screen active">
+        <h2>Admin sign in</h2>
+        <p class="muted">Enter the admin passcode to view all results.</p>
+        <form id="login-form" class="start-form" autocomplete="off">
+          <label for="passcode">Passcode</label>
+          <input type="password" id="passcode" placeholder="••••••" required />
+          <button type="submit" class="btn btn-primary">View results</button>
+          <p id="login-error" class="login-error hidden">Wrong passcode. Try again.</p>
+        </form>
+      </section>
+
+      <!-- ====== DASHBOARD ====== -->
+      <section id="dashboard" class="card screen">
+        <div class="tabs">
+          <button class="tab active" data-tab="results">📊 Results</button>
+          <button class="tab" data-tab="answers">📖 Answer Key</button>
+        </div>
+
+        <!-- ---- Results tab ---- -->
+        <div id="tab-results" class="tab-panel active">
+        <div class="admin-toolbar">
+          <div class="stat-pills">
+            <span class="badge">Attempts: <strong id="stat-count">0</strong></span>
+            <span class="badge">Avg score: <strong id="stat-avg">0%</strong></span>
+            <span class="badge">Top: <strong id="stat-top">—</strong></span>
+          </div>
+          <input
+            type="search"
+            id="search-input"
+            class="admin-search"
+            placeholder="Search by name…"
+          />
+        </div>
+
+        <div class="table-wrap">
+          <table class="results-table" id="results-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Score</th>
+                <th>%</th>
+                <th>Grade</th>
+                <th>Time</th>
+                <th>Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+          <p id="empty-msg" class="muted" style="margin-top: 12px">
+            No results saved yet.
+          </p>
+        </div>
+
+        <div class="quiz-nav">
+          <button id="export-json" class="btn btn-ghost">Export JSON</button>
+          <button id="export-csv" class="btn btn-ghost">Export CSV</button>
+          <button id="clear-all" class="btn btn-ghost danger">Clear all results</button>
+        </div>
+        </div>
+        <!-- /Results tab -->
+
+        <!-- ---- Answer Key tab ---- -->
+        <div id="tab-answers" class="tab-panel">
+          <div class="admin-toolbar">
+            <span class="badge">Total questions: <strong id="ak-count">0</strong></span>
+            <div class="ak-filters">
+              <select id="ak-topic" class="admin-search"></select>
+              <input
+                type="search"
+                id="ak-search"
+                class="admin-search"
+                placeholder="Search questions…"
+              />
+            </div>
+          </div>
+          <ol id="answer-key" class="answer-key"></ol>
+        </div>
+        <!-- /Answer Key tab -->
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p><a href="index.html">← Back to the test</a></p>
+    </footer>
+
+    <script src="js/questions.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
